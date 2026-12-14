@@ -1,0 +1,36 @@
+# Python 缓存与运行产物
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# 运行时 SQLite 数据库文件（保留目录占位）
+app/data/*.db
+app/data/*.db-wal
+app/data/*.db-shm
+app/data/*.sqlite3
+!app/data/.gitkeep
+
+# 临时质检与日志
+*.log
+*.tmp
+_qa_pages/
+_tmp/
+
+# Office / LibreOffice 锁文件
+~$*.docx
+~$*.doc
+~$*.pptx
+~$*.ppt
+~*.tmp
+.~lock.*
+
+# 系统与编辑器文件
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
