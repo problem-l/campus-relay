@@ -1,0 +1,100 @@
+{
+  "group_no": "XX",
+  "course_name": "软件工程课程设计",
+  "project_name": "校园顺路跑腿与快递代取众包调度平台（校顺达 / CampusRelay）",
+  "report_filename": "第XX组-课程设计文档.docx",
+  "deliverables_scope": {
+    "include_code": true,
+    "include_diagrams": true,
+    "include_report_docx": true,
+    "include_ppt": false
+  },
+  "members": [
+    {
+      "seat": 1,
+      "student_no": "24021017",
+      "name": "组员1（组长）",
+      "role": "项目组长 / 架构与全栈主责",
+      "responsibilities": "总体架构设计、M1～M5 全栈代码实现、数据库与并发抢单测试、建模图与 Word 报告集成构建",
+      "phase_contribution": "Block 0 ～ Block 4 主导开发与总装交付"
+    },
+    {
+      "seat": 2,
+      "student_no": "XXXXXXXX",
+      "name": "组员2（待填）",
+      "role": "需求分析与校园调研",
+      "responsibilities": "高校驿站取件痛点调研、角色用例梳理、需求规格及可行性分析章节初稿核对",
+      "phase_contribution": "Block 0.5 / Block 4 需求与可行性复核"
+    },
+    {
+      "seat": 3,
+      "student_no": "XXXXXXXX",
+      "name": "组员3（待填）",
+      "role": "数据建模复核",
+      "responsibilities": "10 张数据表字段与 E-R 关系核验、DFD 数据流口径一致性检查",
+      "phase_contribution": "Block 0.5 / Block 2 总体设计图复核"
+    },
+    {
+      "seat": 4,
+      "student_no": "XXXXXXXX",
+      "name": "组员4（待填）",
+      "role": "详细设计与 UML 评审",
+      "responsibilities": "M1～M5 用例图、类图、顺序图与活动图语义审核及状态机边界走查",
+      "phase_contribution": "Block 2 详细设计 UML 评审"
+    },
+    {
+      "seat": 5,
+      "student_no": "XXXXXXXX",
+      "name": "组员5（待填）",
+      "role": "功能测试与边界验证",
+      "responsibilities": "TC-01～TC-12 测试用例走查、双账号并发抢单复测、界面截图剧本验收",
+      "phase_contribution": "Block 1E / Block 3 测试与界面走查"
+    },
+    {
+      "seat": 6,
+      "student_no": "XXXXXXXX",
+      "name": "组员6（待填）",
+      "role": "文档排版校对与验收",
+      "responsibilities": "需求追踪矩阵交叉核对、Word 报告图表编号与格式终检、仓库拉取复现验证",
+      "phase_contribution": "Block 4 文档校对与终审验收"
+    }
+  ],
+  "schedule": [
+    {
+      "phase": "Block 0",
+      "title": "仓库初始化与顶层规划",
+      "deliverable": "campus-relay 仓库骨架与 PLAN.md",
+      "status": "已完成"
+    },
+    {
+      "phase": "Block 0.5",
+      "title": "设计冻结基线",
+      "deliverable": "业务规则、10 表 Schema、API 契约、RTM 与图表/截图清单",
+      "status": "进行中"
+    },
+    {
+      "phase": "Block 1 (1A～1E)",
+      "title": "全栈系统编码与自动化测试",
+      "deliverable": "M1～M5 后端、Web SPA 前端、TC-01～TC-12 与 20 线程压测",
+      "status": "待开始"
+    },
+    {
+      "phase": "Block 2",
+      "title": "总体与详细设计建模图绘制",
+      "deliverable": "6 张总体设计图 + 12 张详细设计 UML 图（300dpi）",
+      "status": "待开始"
+    },
+    {
+      "phase": "Block 3",
+      "title": "演示剧本与界面截图采集",
+      "deliverable": "10 张标准业务全流程高清界面截图",
+      "status": "待开始"
+    },
+    {
+      "phase": "Block 4",
+      "title": "课程设计 Word 报告生成与质检",
+      "deliverable": "第XX组-课程设计文档.docx（8 章完整版 + 逐页排版质检）",
+      "status": "待开始"
+    }
+  ]
+}
