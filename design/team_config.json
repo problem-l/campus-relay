@@ -70,13 +70,13 @@
       "phase": "Block 0.5",
       "title": "设计冻结基线",
       "deliverable": "业务规则、10 表 Schema、API 契约、RTM 与图表/截图清单",
-      "status": "进行中"
+      "status": "已完成"
     },
     {
       "phase": "Block 1 (1A～1E)",
       "title": "全栈系统编码与自动化测试",
       "deliverable": "M1～M5 后端、Web SPA 前端、TC-01～TC-12 与 20 线程压测",
-      "status": "待开始"
+      "status": "进行中"
     },
     {
       "phase": "Block 2",
