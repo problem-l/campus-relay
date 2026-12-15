@@ -94,12 +94,12 @@ def deliver_order(
 
     with immediate_tx(db):
         order_row = fetch_order_joined(db, order_id)
-        if order_row["runner_id"] != user["id"]:
-            raise AppError(403, "FORBIDDEN", "仅本单中标骑手可执行送达操作")
         if order_row["status"] != "PICKED_UP":
             raise AppError(
                 409, "INVALID_STATE_TRANSITION", "仅配送中（PICKED_UP）的订单可以确认送达"
             )
+        if order_row["runner_id"] != user["id"]:
+            raise AppError(403, "FORBIDDEN", "仅本单中标骑手可执行送达操作")
 
         cur = db.execute(
             """
