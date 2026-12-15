@@ -231,4 +231,4 @@ PRAGMA busy_timeout = 5000;
    - **1 条 `PICKED_UP` 超时预警订单**（`deadline_at = now - 12min`，演示独立超时预警标记保留 `PICKED_UP` 原状态）。
    - **1 条 `DELIVERED` 待核验订单**（供立即输入 4 位核验码演示正常履约签收与评价）。
    - **1 条 `DISPUTED` 待仲裁订单**（已有发单人举证与骑手回复，供演示管理员单事务裁决）。
-   - **8 条历史 `COMPLETED` / `CANCELLED` / `RESOLVED_*` 订单**：分布于过去 24 小时不同整点（其中 7 条准时、1 条超时），并预置完整的 `fund_transactions`（含平台保障金池初始净额与各订单分账）、`reviews` 与 `credit_logs`，确保启动后 M5 校园热力矩阵、24 小时曲线、准时率与骑手排行榜立即有丰富真实数据。
+   - **8 条历史订单（7 条 `COMPLETED` 中 6 条准时、1 条超时；1 条 `CANCELLED`）**：分布于过去 24 小时不同整点；`RESOLVED_REFUND` / `RESOLVED_RELEASE` 不在预置历史中，由演示时管理员仲裁产生。预置数据按事件时间回放生成完整的 `fund_transactions`（含平台保障金池初始 `20.00` 元与各订单分账、逐笔 `balance_after`）、`reviews` 与 `credit_logs`（含“按时 +1 / 超时 -8 / 好评 +1”累计到当前信用分），确保启动后 M5 校园热力矩阵、24 小时曲线、准时率与骑手排行榜立即有丰富且可核对的数据。
