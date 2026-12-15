@@ -34,9 +34,14 @@ def register_user(
     payload: dict,
 ) -> dict:
     """普通用户注册，初始信用 85 分、模拟余额 100.00。"""
-    student_no = str(payload.get("student_no", "")).strip()
-    name = str(payload.get("name", "")).strip()
-    password = str(payload.get("password", ""))
+    raw_student_no = payload.get("student_no")
+    raw_name = payload.get("name")
+    raw_password = payload.get("password")
+    if not all(isinstance(v, str) for v in (raw_student_no, raw_name, raw_password)):
+        raise AppError(400, "INVALID_PARAMS", "学号、姓名与密码必须为字符串")
+    student_no = raw_student_no.strip()
+    name = raw_name.strip()
+    password = raw_password
     if not student_no or not name or len(password) < 4:
         raise AppError(400, "INVALID_PARAMS", "学号、姓名不能为空，且密码长度至少 4 位")
 
@@ -76,8 +81,12 @@ def login_user(
     payload: dict,
 ) -> dict:
     """正常账号密码登录校验。"""
-    student_no = str(payload.get("student_no", "")).strip()
-    password = str(payload.get("password", ""))
+    raw_student_no = payload.get("student_no")
+    raw_password = payload.get("password")
+    if not isinstance(raw_student_no, str) or not isinstance(raw_password, str):
+        raise AppError(400, "INVALID_PARAMS", "学号与密码必须为字符串")
+    student_no = raw_student_no.strip()
+    password = raw_password
     if not student_no or not password:
         raise AppError(400, "INVALID_PARAMS", "请输入学号与密码")
 
@@ -105,7 +114,10 @@ def switch_demo_account(
     payload: dict,
 ) -> dict:
     """演示身份一键切换，仅允许切换 is_demo=1 的虚拟演示账号。"""
-    student_no = str(payload.get("student_no", "")).strip()
+    raw_student_no = payload.get("student_no")
+    if not isinstance(raw_student_no, str):
+        raise AppError(400, "INVALID_PARAMS", "请提供合法的演示账号 student_no")
+    student_no = raw_student_no.strip()
     if not student_no:
         raise AppError(400, "INVALID_PARAMS", "请提供目标演示账号 student_no")
 
@@ -134,9 +146,18 @@ def submit_runner_application(
     if user["runner_status"] == "PENDING":
         raise AppError(409, "INVALID_STATE_TRANSITION", "您的骑手申请正在审核中，请勿重复提交")
 
-    real_name = str(payload.get("real_name", "")).strip()
-    id_card_masked = str(payload.get("id_card_masked", "")).strip()
-    apply_note = str(payload.get("apply_note", "")).strip()
+    raw_real_name = payload.get("real_name")
+    raw_id_card = payload.get("id_card_masked")
+    raw_apply_note = payload.get("apply_note", "")
+    if not isinstance(raw_real_name, str) or not isinstance(raw_id_card, str):
+        raise AppError(400, "INVALID_PARAMS", "实名姓名与脱敏证件号必须为字符串")
+    if raw_apply_note is None:
+        raw_apply_note = ""
+    if not isinstance(raw_apply_note, str):
+        raise AppError(400, "INVALID_PARAMS", "申请说明必须为字符串")
+    real_name = raw_real_name.strip()
+    id_card_masked = raw_id_card.strip()
+    apply_note = raw_apply_note.strip()
     if not real_name or not id_card_masked:
         raise AppError(400, "INVALID_PARAMS", "请填写实名姓名与脱敏证件/校园卡号")
 
@@ -202,8 +223,16 @@ def review_runner_application(
 ) -> dict:
     """管理员审核骑手申请并联动更新用户 runner_status。"""
     require_admin(admin_user)
-    decision = str(payload.get("decision", "")).strip().upper()
-    reject_reason = str(payload.get("reject_reason", "")).strip()
+    raw_decision = payload.get("decision")
+    if not isinstance(raw_decision, str):
+        raise AppError(400, "INVALID_PARAMS", "审核结果必须为 APPROVED 或 REJECTED")
+    decision = raw_decision.strip().upper()
+    raw_reject_reason = payload.get("reject_reason", "")
+    if raw_reject_reason is None:
+        raw_reject_reason = ""
+    if not isinstance(raw_reject_reason, str):
+        raise AppError(400, "INVALID_PARAMS", "驳回理由必须为字符串")
+    reject_reason = raw_reject_reason.strip()
     if decision not in ("APPROVED", "REJECTED"):
         raise AppError(400, "INVALID_PARAMS", "审核结果必须为 APPROVED 或 REJECTED")
     if decision == "REJECTED" and not reject_reason:
@@ -276,10 +305,9 @@ def update_preferences(
         if raw_value is None or raw_value == "":
             updates[column] = None
             continue
-        try:
-            loc_id = int(raw_value)
-        except (TypeError, ValueError):
+        if isinstance(raw_value, bool) or not isinstance(raw_value, int):
             raise AppError(400, "INVALID_PARAMS", f"{field} 必须为整数点位 ID 或 null")
+        loc_id = raw_value
         loc = conn.execute("SELECT id FROM campus_locations WHERE id = ?", (loc_id,)).fetchone()
         if loc is None:
             raise AppError(404, "NOT_FOUND", f"点位 ID={loc_id} 不存在")

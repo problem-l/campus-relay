@@ -445,6 +445,6 @@ WHERE id = ? AND status = 'PENDING' AND version = ?
 - 8 用户 / 10 点位 / 16 订单 / 5 骑手申请 / 39 资金流水 / 21 信用审计 / 7 评价 / 1 纠纷 / 55 订单日志 / 1 计价规则。
 - 订单状态分布：`PENDING=4, ACCEPTED=1, PICKED_UP=1, DELIVERED=1, DISPUTED=1, COMPLETED=7, CANCELLED=1`。
 - 每个用户 `credit_logs` 最新一条 `score_after == users.credit_score`（按 `id DESC`）；历史 7 条 `COMPLETED` 中 6 条准时、1 条超时；6 条历史好评均产生 `credit_logs +1`。
-- 每个用户/资金池的 `fund_transactions.balance_after` 按时间顺序连续；托管池冻结净额 = 当前未完结订单 `total_fee` 合计（`27.50`）；保障金池 = `20.58`；平台抽成累计 = `1.09`；预置账号余额严格等于冻结文档值。
+- 用户可用余额（`account_scope IN ('user','runner')`）、平台池、保障金池的 `fund_transactions.balance_after` 按时间顺序连续；托管域（`account_scope='escrow'`）按冻结交易枚举设计只记录 `ESCROW_FREEZE` 入账，不单独写解冻出账流水，其可核对余额以“未完结订单 `total_fee` 合计”为准（`27.50`），每笔冻结金额等于对应订单总额。保障金池 = `20.58`；平台抽成累计 = `1.09`；预置账号余额严格等于冻结文档值。
 - 重置后 `run_top` 看到 4 笔 PENDING 订单的 `match_score` 依次为 `100 / 60 / 30 / 10`。
 - 终态订单 `pickup_code == ''`。
