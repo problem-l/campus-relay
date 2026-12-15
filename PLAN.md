@@ -1,8 +1,8 @@
 # 校园顺路跑腿与快递代取众包调度平台（校顺达 / CampusRelay）实施计划
 
 > **项目定位**：《软件工程》半开放式课程设计（个人独立全栈开发、建模、自动化测试与 Word 报告交付，基于严格 Git 工作流协同并上传 GitHub 供小组成员拉取协作）  
-> **交付范围声明**：本项目**仅交付可运行全栈系统源码、全套建模图资产与 Word 课程设计文档（`deliverables/第XX组-课程设计文档.docx`）**，**不做 PPT 与答辩讲稿**。  
-> **文档版本**：`v0.2.0-design-freeze`（Block 0.5 设计冻结基线）
+> **交付范围声明**：本项目交付**可运行全栈系统源码、全套建模图资产、10 张界面截图、Word 课程设计文档（`deliverables/第XX组-课程设计文档.docx`）与课程设计汇报 PPT（`deliverables/第XX组-课程设计报告.pptx`，按用户新增要求）**。  
+> **文档版本**：`v1.0.0-release`（Block 1～4 已完成）
 
 ---
 
@@ -27,7 +27,7 @@
 | 文档 6：代码实现每个功能模块（语言不限） | Python 3.12+ 标准库零依赖后端 + 原生 Web 前端 + `TC-01`～`TC-12` 测试与 20 线程并发压测 + RTM 追踪 | 同上 第 6 章、`app/` |
 | 文档 7：系统界面演示 | M1～M5 全流程高清界面截图（10 张固定剧本）与交互走查说明 | 同上 第 7 章、`figures/screenshots/` |
 | 文档 8：系统开发的总结与认识 | 软工全流程实践总结、AI 辅助界面工程边界与后续演进 | 同上 第 8 章 |
-| 汇报与 PPT | **按项目范围裁剪，不交付 PPT 与答辩讲稿** | — |
+| 汇报与 PPT | **交付 16:9 汇报 PPT（15 页，含讲稿备注）**；Word 报告为 8 章完整版 | `deliverables/第XX组-课程设计报告.pptx` |
 | 提交命名规范 | `deliverables/第XX组-课程设计文档.docx`（由 `team_config.json` 注入组号） | `deliverables/` |
 
 ### 1.3 执行与模板约定
@@ -146,11 +146,11 @@ campus-relay/                  # 独立 Git 仓库根目录（严格隔离于外
 | 分块 | 分支名称 | 核心任务与交付物 | 完成验收标准 | 里程碑 Tag |
 |---|---|---|---|---|
 | **Block 0**（已完成） | `main`（初始基线） | 搭建 `campus-relay/` 独立目录骨架、编写 `.gitignore` 与 `PLAN.md`、初始化 Git 仓库并推送 GitHub | 目录完整、工作区 clean、`v0.1.0-skeleton` 已打标 | `v0.1.0-skeleton` |
-| **Block 0.5**（当前） | `docs/block0.5-design-freeze` | 冻结状态机、10 张表、双轨权限、REST API、顺路评分、RTM、12 项测试用例、18 张建模图与 10 张截图清单；更新 `PLAN.md`（取消 PPT）、新增 `README.md` 与 `design/team_config.json` | 全套设计文档交叉字段 100% 一致，无状态机与表结构矛盾 | `v0.1.5-design-freeze` |
+| **Block 0.5**（已完成） | `docs/block0.5-design-freeze` | 冻结状态机、10 张表、双轨权限、REST API、顺路评分、RTM、12 项测试用例、18 张建模图与 10 张截图清单；更新 `PLAN.md`、新增 `README.md` 与 `design/team_config.json` | 全套设计文档交叉字段 100% 一致，无状态机与表结构矛盾 | `v0.1.5-design-freeze` |
 | **Block 1**（拆分为 1A～1E 渐进提交） | `feat/block1-core-app` | **1A**：10 表建库、确定性演示剧本与一键重置、双轨认证、M1 审核与信用分；<br>**1B**：M2 计价试算与快照冻结、M3 顺路评分与乐观锁并发抢单；<br>**1C**：M3 履约签收/取件码销毁/评价、M4 独立超时预警/模拟超时/单次延时/仲裁原子事务、M5 看板多维聚合；<br>**1D**：Web SPA 前端与 SVG/Canvas 热力看板；<br>**1E**：`TC-01`～`TC-12` 自动化测试（含 20 线程压测）与 `start.bat`/`start.sh` | `TC-01`～`TC-12` 全通过（20 并发抢单严格 1 胜 19 `409`）；浏览器端到端跑通正常履约（订单 A）与超时/仲裁（订单 B）两套流程 | `v0.2.0-app` |
-| **Block 2** | `feat/block2-modeling` | 移植自包含 `scripts/lib/`；编写脚本并生成 **6 张总体设计图**与 **12 张 M1～M5 详细设计图**（清单见 `design/04_test_and_rtm.md`） | 18 张 300dpi 图片中文无方块、几何自检无连线穿框/标签压盖；类名、表名、状态名与 Block 1 代码 100% 一致 | `v0.3.0-models` |
-| **Block 3** | `feat/block3-screenshots` | 重置演示数据库并启动本地服务，按 `shot_01`～`shot_10` 固定剧本采集高清界面截图至 `figures/screenshots/` | 10 张截图清晰无遮挡、覆盖双订单演示主线与全部核心角色视角，关键数字与演示剧本一致 | `v0.3.1-screenshots` |
-| **Block 4** | `feat/block4-report-docx` | 完善 8 章完整 Markdown 正文（第 6 章末尾含“6.6 软件测试与质量保证”及 RTM 表，第 3 章由 `team_config.json` 注入）；构建并质检 `deliverables/第XX组-课程设计文档.docx` | 覆盖课设全部 8 章要求；经 LibreOffice + `pdftoppm` 转图逐页抽检无断表、孤行、错图或占位符遗漏 | `v1.0.0-release` |
+| **Block 2**（已完成） | `feat/block2-modeling` | 移植自包含 `scripts/lib/`；编写脚本并生成 **6 张总体设计图**与 **12 张 M1～M5 详细设计图**（清单见 `design/04_test_and_rtm.md`） | 18 张 300dpi 图片中文无方块、几何自检无连线穿框/标签压盖；类名、表名、状态名与 Block 1 代码 100% 一致 | `v0.3.0-models` |
+| **Block 3**（已完成） | `feat/block3-screenshots` | 重置演示数据库并启动本地服务，按 `shot_01`～`shot_10` 固定剧本采集高清界面截图至 `figures/screenshots/` | 10 张截图清晰无遮挡、覆盖双订单演示主线与全部核心角色视角，关键数字与演示剧本一致 | `v0.3.1-screenshots` |
+| **Block 4**（已完成） | `feat/block4-report-docx` | 完善 8 章完整 Markdown 正文（第 6 章末尾含“6.6 软件测试与质量保证”及 RTM 表，第 3 章由 `team_config.json` 注入）；构建并质检 Word 报告与汇报 PPT | 覆盖课设全部 8 章要求；Word 经 LibreOffice + `pdftoppm` 转图逐页抽检无断表、孤行、错图或占位符遗漏；PPT 16:9 可放映 | `v1.0.0-release` |
 
 ---
 
@@ -193,7 +193,7 @@ campus-relay/                  # 独立 Git 仓库根目录（严格隔离于外
 3. `v0.2.0-app` —— Block 1 完整系统源码与 `TC-01`～`TC-12` 全部测试通过
 4. `v0.3.0-models` —— Block 2 全套 18 张总体与详细建模图完成
 5. `v0.3.1-screenshots` —— Block 3 10 张标准界面演示截图采集完成
-6. `v1.0.0-release` —— Block 4 课程设计 Word 文档质检通过与终审发布
+6. `v1.0.0-release` —— Block 4 课程设计 Word 文档与 PPT 质检通过、终审发布
 
 ### 6.4 小组成员拉取与协作指引
 1. **同步最新进度**：

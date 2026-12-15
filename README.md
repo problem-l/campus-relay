@@ -1,6 +1,6 @@
 # 校顺达（CampusRelay）—— 校园顺路跑腿与快递代取众包调度平台
 
-《软件工程》半开放式课程设计项目仓库。本项目包含**完整可运行全栈系统源码（零外部运行时依赖）、全套总体与详细设计建模图资产，以及课程设计 Word 报告**（按项目范围裁剪，不做 PPT 与答辩讲稿）。
+《软件工程》半开放式课程设计项目仓库。本项目包含**完整可运行全栈系统源码（零外部运行时依赖）、全套总体与详细设计建模图资产、10 张界面截图、课程设计 Word 报告与汇报 PPT**。
 
 ---
 
@@ -27,20 +27,23 @@ campus-relay/
 │   ├── 02_database_schema.md      # 10 张物理表规格、事务边界与演示数据剧本
 │   ├── 03_api_and_auth.md         # 双轨认证、RBAC 权限矩阵与 REST API 契约
 │   ├── 04_test_and_rtm.md         # 需求追踪矩阵 RTM、TC-01～TC-12 测试标准、18 图与 10 截图清单
+│   ├── 05_api_payloads.md         # API 字段级请求/响应契约、结算口径与看板聚合定义
 │   └── team_config.json           # 组号、6 人协作分工与进度配置模板
 ├── app/                           # 系统源码（Block 1 落地：modules / static / tests / data）
-├── scripts/                       # 建模绘图、Word 文档构建与视觉质检脚本（Block 2～4 落地）
+├── scripts/                       # 建模绘图、报告/PPT 构建与视觉质检脚本
+│   ├── report/                    # 8 章报告正文 Markdown 分段
+│   └── lib/                       # UML/DFD 渲染与 Word 排版自包含库
 ├── figures/                       # 总体设计图（overview）、详细 UML 图（modules）、界面截图（screenshots）
-└── deliverables/                  # 最终 Word 交付物：第XX组-课程设计文档.docx
+└── deliverables/                  # 最终交付物：第XX组-课程设计文档.docx、第XX组-课程设计报告.pptx
 ```
 
 ---
 
-## 运行与测试说明（Block 1 落地后生效）
+## 运行与测试说明
 
 > 运行时零外部依赖：只需本机安装 **Python 3.12+** 即可启动服务与运行测试，无需 MySQL、Redis 或 Node.js 构建步骤。
 
-1. **一键启动服务**（将在 Block 1E 交付 `start.bat` / `start.sh`）：
+1. **一键启动服务**（`app/start.bat` / `app/start.sh`）：
    - Windows：双击或在终端运行 `app\start.bat`（或 `python -m app.server`）
    - macOS / Linux：`bash app/start.sh`（或 `python3 -m app.server`）
    - 启动后浏览器访问默认地址（如 `http://127.0.0.1:8000`），系统自动初始化 SQLite（WAL 模式）并灌入演示剧本数据。
@@ -48,14 +51,14 @@ campus-relay/
    - 支持**正常注册登录**与**顶部演示身份一键切换**两种模式，后端统一走 Session Token 鉴权与资源级越权校验。
    - 点击界面顶部 **“重置演示数据”** 按钮（`POST /api/demo/reset`）可随时将数据库恢复为初始演示状态（包含待审核骑手、待抢单、配送中、超时预警、待仲裁纠纷及历史完单统计）。
    - 所有余额均为系统模拟余额，实名信息与取件码均为虚构演示数据。
-3. **运行自动化测试与 20 线程并发压测**（将在 Block 1E 交付）：
+3. **运行自动化测试与 20 线程并发压测**：
    ```powershell
    python -m unittest discover -s app/tests -p "test_*.py" -v
    ```
 
 ---
 
-## Word 报告生成与组员协作说明（Block 4 落地后生效）
+## Word 报告、PPT 生成与组员协作说明
 
 1. **填写组号与组员信息**：
    ```powershell
@@ -64,9 +67,10 @@ campus-relay/
    git checkout -b docs/team-info
    ```
    编辑 [`design/team_config.json`](design/team_config.json)，将 `group_no` 替换为实际组号，并补全 6 位组员的学号、姓名与分工贡献。
-2. **安装构建依赖并重新生成文档**（仅重新生成图表与 `.docx` 时需要）：
+2. **安装构建依赖并重新生成 Word/PPT**（仅重新生成图表与交付文档时需要；应用运行时仍零外部依赖）：
    ```powershell
    pip install -r scripts/requirements-dev.txt
    python scripts/build_report.py
+   python scripts/build_ppt.py
    ```
-   生成产物将输出至 `deliverables/第<组号>组-课程设计文档.docx`。
+   生成产物将输出至 `deliverables/第<组号>组-课程设计文档.docx` 与 `deliverables/第<组号>组-课程设计报告.pptx`。报告正文按章拆分为 `scripts/report/part1_requirements.md`～`part4_demo_summary.md`，图/表使用 `[图|…]`、`[表|…]` 标记；建模图重建脚本见 `scripts/build_*_figures.py`。
