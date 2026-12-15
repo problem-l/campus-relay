@@ -3,11 +3,12 @@
   "course_name": "软件工程课程设计",
   "project_name": "校园顺路跑腿与快递代取众包调度平台（校顺达 / CampusRelay）",
   "report_filename": "第XX组-课程设计文档.docx",
+  "ppt_filename": "第XX组-课程设计报告.pptx",
   "deliverables_scope": {
     "include_code": true,
     "include_diagrams": true,
     "include_report_docx": true,
-    "include_ppt": false
+    "include_ppt": true
   },
   "members": [
     {
@@ -76,25 +77,25 @@
       "phase": "Block 1 (1A～1E)",
       "title": "全栈系统编码与自动化测试",
       "deliverable": "M1～M5 后端、Web SPA 前端、TC-01～TC-12 与 20 线程压测",
-      "status": "进行中"
+      "status": "已完成"
     },
     {
       "phase": "Block 2",
       "title": "总体与详细设计建模图绘制",
       "deliverable": "6 张总体设计图 + 12 张详细设计 UML 图（300dpi）",
-      "status": "待开始"
+      "status": "已完成"
     },
     {
       "phase": "Block 3",
       "title": "演示剧本与界面截图采集",
       "deliverable": "10 张标准业务全流程高清界面截图",
-      "status": "待开始"
+      "status": "已完成"
     },
     {
       "phase": "Block 4",
-      "title": "课程设计 Word 报告生成与质检",
-      "deliverable": "第XX组-课程设计文档.docx（8 章完整版 + 逐页排版质检）",
-      "status": "待开始"
+      "title": "课程设计 Word 报告与汇报 PPT 生成及质检",
+      "deliverable": "第XX组-课程设计文档.docx（8 章完整版 + 逐页排版质检）、第XX组-课程设计报告.pptx",
+      "status": "已完成"
     }
   ]
 }
