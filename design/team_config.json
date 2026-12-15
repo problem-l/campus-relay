@@ -14,7 +14,7 @@
     {
       "seat": 1,
       "student_no": "24021017",
-      "name": "组员1（组长）",
+      "name": "李子奕",
       "role": "项目组长 / 架构与全栈主责",
       "responsibilities": "总体架构设计、M1～M5 全栈代码实现、数据库与并发抢单测试、建模图与 Word 报告集成构建",
       "phase_contribution": "Block 0 ～ Block 4 主导开发与总装交付"
