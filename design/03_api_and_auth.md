@@ -1,6 +1,8 @@
 # 03 认证边界、权限矩阵与 REST API 契约冻结规格（Block 0.5）
 
 > **状态**：已冻结（后端路由、前端 API 调用与自动化测试的唯一接口契约）。
+>
+> **字段级补充**：请求/响应 JSON 字段、排序、结算公式与看板聚合口径以 `design/05_api_payloads.md` 为准（本文与 05 冲突处已按 05 同步修订）。
 
 ---
 
@@ -93,13 +95,13 @@
 | `GET` | `/api/pricing/rules` | 公开 | 返回当前计价与抽成规则 |
 | `PUT` | `/api/pricing/rules` | `admin` | 更新基础价、跨区费、规格费、高峰费、抽成与保障金率（仅影响新订单） |
 | `POST` | `/api/pricing/quote` | 已登录 | `pickup_loc_id, drop_loc_id, package_size, is_peak, urgent_tip` → 返回分项价格明细 |
-| `POST` | `/api/orders` | 已登录 | 创建订单：后端重新算价、校验余额并托管扣款、冻结 `pricing_snapshot_json`、生成 `verify_code` |
+| `POST` | `/api/orders` | 已登录（管理员 403） | 创建订单：后端重新算价、校验余额并托管扣款、冻结 `pricing_snapshot_json`、生成 `verify_code`；请求字段见 05 第 5.1 节 |
 | `GET` | `/api/orders/mine` | 已登录 | 查询“我发布的订单”（自动计算 `is_timeout` 实时预警标记） |
 
 ### 4.4 M3：顺路大厅与履约状态机
 | Method | Path | 权限 | 说明与关键参数/响应 |
 |---|---|---|---|
-| `GET` | `/api/orders/lobby` | 已登录 | 返回 `PENDING` 订单列表；若为认证骑手则附带 `match_score` 与 `match_reasons` 并按顺路分排序；**隐藏 `pickup_code` 与 `verify_code`** |
+| `GET` | `/api/orders/lobby` | 认证骑手 | 返回 `PENDING` 订单列表并附带 `match_score` 与 `match_reasons` 按顺路分排序；**隐藏 `pickup_code` 与 `verify_code`**（普通用户与管理员 `403`） |
 | `GET` | `/api/orders/runner` | 认证骑手 | 查询“我接的订单”（含实时 `is_timeout` 标记） |
 | `GET` | `/api/orders/{id}` | 已登录 | 订单详情 + `order_logs` + `dispute` + `review`；按权限脱敏 `pickup_code` 与 `verify_code` |
 | `POST` | `/api/orders/{id}/grab` | 认证骑手 | `version`（可选，缺省读当前或校验传入版本）→ 原子抢单，冲突返回 `409` |
@@ -114,13 +116,13 @@
 | Method | Path | 权限 | 说明与关键参数/响应 |
 |---|---|---|---|
 | `POST` | `/api/orders/{id}/delay` | 中标骑手 | 仅 `ACCEPTED`/`PICKED_UP` 且 `delay_count == 0` 允许，`deadline_at += 20min` |
-| `POST` | `/api/demo/orders/{id}/simulate-timeout` | 演示控制 / `admin` | 将在途订单 `deadline_at` 置为 `now - 10min`，立即触发超时预警 |
+| `POST` | `/api/demo/orders/{id}/simulate-timeout` | 公开（演示控制） | 将在途订单 `deadline_at` 置为 `now - 10min`，立即触发超时预警 |
 | `POST` | `/api/disputes` | 本单发单人 | `order_id, reason_type, evidence_text` → 核验结算前冻结订单进入 `DISPUTED` |
 | `GET` | `/api/disputes` | 已登录 | 管理员看全量，普通用户/骑手仅看本人相关工单 |
 | `POST` | `/api/disputes/{id}/reply` | 中标骑手 | `runner_reply` → 提交骑手抗辩与举证 |
-| `POST` | `/api/admin/disputes/{id}/resolve` | `admin` | `decision` (`FULL_REFUND`/`PARTIAL_PAYOUT`/`REJECT_CLAIM`), `payout_amount`, `penalize_claimant`(bool) → 单事务完成资金结算、信用变动与取件码销毁 |
+| `POST` | `/api/admin/disputes/{id}/resolve` | `admin` | `decision` (`FULL_REFUND`/`PARTIAL_PAYOUT`/`REJECT_CLAIM`), `payout_amount`, `penalize_claimant`(bool) → 单事务完成资金结算、信用变动与取件码销毁；金额公式见 05 第 7.2 节 |
 
 ### 4.6 M5：校园热力与收益数据看板
 | Method | Path | 权限 | 说明与关键参数/响应 |
 |---|---|---|---|
-| `GET` | `/api/dashboard/overview` | 已登录 | 返回：核心 KPI（总单量/完单数/全校准时率/活跃纠纷数/平台保障金池余额/平台抽成累计）、24 小时趋势数组、驿站→楼栋热门路线排行与矩阵热力、骑手收益与信用 Top 榜、近期 `fund_transactions` 流水（管理员看全量，非管理员脱敏） |
+| `GET` | `/api/dashboard/overview` | 已登录 | 返回：核心 KPI（总单量/完单数/全校准时率/活跃纠纷数/平台保障金池余额/平台抽成累计）、24 小时趋势数组、驿站→楼栋热门路线排行与矩阵热力、骑手收益与信用 Top 榜、近期 `fund_transactions` 流水（管理员看全量，非管理员脱敏）；字段与聚合口径见 05 第八节 |
