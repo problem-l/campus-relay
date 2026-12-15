@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="校顺达 CampusRelay —— 校园顺路跑腿与快递代取众包调度平台">
+  <meta name="theme-color" content="#0b2447">
+  <title>校顺达 CampusRelay · 校园顺路跑腿与快递代取平台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d9488'/%3E%3Cpath d='M32 12 14 21v19l18 9 18-9V21L32 12Z' fill='none' stroke='white' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='m14 21 18 9 18-9M32 30v19' fill='none' stroke='white' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#view">跳到主要内容</a>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="brand" id="brand-link" href="#/home" aria-label="校顺达 CampusRelay 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.8 3.8 7v10L12 21.2 20.2 17V7L12 2.8Z"></path>
+            <path d="m3.8 7 8.2 4.2L20.2 7M12 11.2v10"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-cn">校顺达</span>
+          <span class="brand-en">CampusRelay</span>
+        </span>
+      </a>
+
+      <div class="demo-picker" title="选择演示账号，免密切换登录身份">
+        <label class="demo-picker-label" for="demo-switch">演示身份</label>
+        <div class="select-shell select-shell--dark">
+          <select id="demo-switch" data-testid="demo-switch" aria-label="演示身份一键切换"></select>
+          <span class="select-chevron" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="topbar-spacer"></div>
+
+      <button type="button" id="timeout-indicator" class="timeout-pill" data-testid="timeout-indicator" hidden title="超时预警"></button>
+      <div id="topbar-user" class="topbar-user"></div>
+      <div id="topbar-actions" class="topbar-actions"></div>
+    </div>
+  </header>
+
+  <nav id="main-nav" class="main-nav" hidden aria-label="主导航">
+    <div class="container nav-inner" id="nav-inner"></div>
+  </nav>
+
+  <main id="view" class="view" tabindex="-1">
+    <div class="container page">
+      <div class="boot-splash" role="status" aria-live="polite">
+        <span class="spinner spinner--lg" aria-hidden="true"></span>
+        <p>正在加载校顺达 CampusRelay…</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <span>校顺达 CampusRelay · 校园顺路跑腿与快递代取众包调度平台</span>
+      <span class="site-footer-dot">·</span>
+      <span>软件工程课程设计 · 所有余额、实名信息与取件码均为演示数据</span>
+    </div>
+  </footer>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="false"></div>
+  <div id="modal-root"></div>
+
+  <noscript>
+    <div class="noscript">校顺达 CampusRelay 需要启用 JavaScript 才能使用，请在浏览器设置中开启后刷新页面。</div>
+  </noscript>
+
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
